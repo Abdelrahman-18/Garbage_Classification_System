@@ -1,192 +1,106 @@
-# ♻️ Garbage Classification System
+# ♻️ Garbage Classification System (EcoScan)
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.x-111827?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
+  <img src="https://img.shields.io/badge/PyTorch-MobileNetV2-111827?style=flat-square&logo=pytorch&logoColor=EE4C2C" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/Torchvision-Computer_Vision-111827?style=flat-square&logo=pytorch&logoColor=EE4C2C" alt="Torchvision" />
+  <img src="https://img.shields.io/badge/Tkinter-Desktop_GUI-111827?style=flat-square" alt="Tkinter GUI" />
+</p>
 
 ## 📌 Project Overview
 
-Garbage classification is an important computer vision application that supports smarter recycling and waste management systems.  
-This project focuses on classifying garbage images into multiple categories using Deep Learning and Computer Vision techniques with PyTorch.
+Automated waste sorting is a high-impact computer vision application for smart recycling and environmental sustainability.  
+This project implements an end-to-end **Deep Learning Garbage Classification System** built with **PyTorch** and **MobileNetV2 Transfer Learning**, paired with **EcoScan**—a standalone **Tkinter desktop GUI** that performs real-time waste image classification with per-class confidence bars.
 
 The system:
-
-- Processes garbage image datasets
-- Applies image preprocessing and augmentation
-- Uses transfer learning with a pretrained CNN
-- Trains and evaluates the classification model
-- Visualizes model performance with metrics and confusion matrices
-- Deploys the trained model through a GUI application
+- Preprocesses and augments multi-class waste imagery (resizing, random flips/rotations, ImageNet normalization)
+- Fine-tunes a pretrained **MobileNetV2** backbone with a custom multi-layer classification head (`Dropout` → `Linear(128)` → `ReLU` → `Dropout` → `6 classes`)
+- Evaluates model performance using held-out accuracy, precision/recall reports, and confusion matrices
+- Exports trained weights to `garbage_model.pth`
+- Deploys real-time inference via the **EcoScan** desktop application (`GUI.py`)
 
 ---
 
 ## 📋 Pipeline Summary
 
-| Step | Description |
-|------|-------------|
-| 0 | Configuration → Define dataset paths, image size, and hyperparameters |
-| 1 | Data Loading → Load and preprocess garbage images |
-| 2 | Data Augmentation → Apply transformations to improve generalization |
-| 3 | Dataset Split → Train / Validation / Test preparation |
-| 4 | Model Building → Transfer learning using MobileNet |
-| 5 | Model Training → Train the CNN model on garbage categories |
-| 6 | Evaluation → Accuracy, classification report, and confusion matrix |
-| 7 | Model Saving → Export trained model weights |
-| 8 | GUI Deployment → Real-time image prediction application |
+| Step | Stage | Description |
+| :--- | :--- | :--- |
+| **0** | Configuration | Define dataset paths, image resolution (`224×224`), and training hyperparameters |
+| **1** | Data Loading | Load multi-class waste images using `torchvision.datasets` and `DataLoader` |
+| **2** | Data Augmentation | Apply random horizontal/vertical transforms and ImageNet channel normalization |
+| **3** | Dataset Split | Partition into Train, Validation, and Test splits |
+| **4** | Model Architecture | Transfer learning with **MobileNetV2** + custom dropout/linear classifier head |
+| **5** | Model Training | Optimize with Cross-Entropy Loss and Adam optimizer across epochs |
+| **6** | Evaluation | Generate test accuracy, classification report, and confusion matrix |
+| **7** | Weight Serialization | Save trained PyTorch state dictionary to `garbage_model.pth` |
+| **8** | Desktop Deployment | Run `GUI.py` for interactive image upload and per-class probability bars |
 
 ---
 
-## 🧠 Deep Learning Architecture
+## 🗂️ Supported Waste Categories
 
-The project uses a pretrained **MobileNet** architecture for image classification.
-
-### Key Components
-
-### Transfer Learning
-A pretrained CNN is used to improve learning efficiency and achieve higher accuracy with limited data.
-
-### Data Augmentation
-Image transformations such as flipping, rotation, and normalization are applied to improve model robustness.
-
-### Feature Learning
-Instead of handcrafted features, the CNN automatically learns important visual patterns such as:
-
-- Shapes
-- Edges
-- Textures
-- Object structures
+The model classifies images into **6 recycling categories**:
+- `Cardboard`
+- `Glass`
+- `Metal`
+- `Paper`
+- `Plastic`
+- `Trash`
 
 ---
 
-## 🤖 Garbage Categories
+## 🖼️ EcoScan Desktop GUI Preview
 
-The model classifies garbage into multiple categories, including:
-
-- Cardboard
-- Glass
-- Metal
-- Paper
-- Plastic
-- Trash
-
----
-
-## 🔧 Training Strategy
-
-The model training process includes:
-
-- Transfer Learning
-- Data Augmentation
-- Cross Entropy Loss
-- Adam Optimizer
-- Validation-based model evaluation
-
-### Tuned Parameters
-
-Example tuned hyperparameters:
-
-- Learning Rate
-- Batch Size
-- Number of Epochs
-- Optimizer Configuration
-
-The best configuration is selected based on validation accuracy.
-
----
-
-## 📊 Evaluation
-
-Final evaluation is performed on a held-out test dataset using:
-
-- Accuracy
-- Classification Report
-- Confusion Matrix
-- Per-class Performance Analysis
-
-### Example Results
-
-- High classification accuracy across major garbage categories
-- Strong confusion matrix diagonal dominance indicating reliable predictions
-
----
-
-## 🌐 GUI Deployment
-
-The trained model is deployed through a desktop GUI application using Tkinter.
-
-### GUI Features
-
-- Upload an image
-- Automatic image preprocessing
-- Real-time garbage classification
-- Instant prediction display
-
-This allows users to interact with the trained model without running notebook code manually.
-
----
-
-## 🖼️ Project Preview
-
-<!-- Add project screenshots here -->
+The included `GUI.py` application lets users load any local image (`JPG`, `PNG`, `BMP`), runs MobileNetV2 inference on CPU/GPU, highlights the top predicted category, and renders real-time probability progress bars across all 6 classes:
 
 <p align="center">
-  <img width="1126" height="912" alt="Image" src="https://github.com/user-attachments/assets/665920fb-4dd3-4ac9-bc9d-e10889e0b3c8" />
+  <img width="1126" height="912" alt="EcoScan Garbage Classifier GUI" src="https://github.com/user-attachments/assets/665920fb-4dd3-4ac9-bc9d-e10889e0b3c8" />
 </p>
 
 ---
 
-## 📂 Dataset Structure
+## 📂 Repository Structure
 
-```bash
-Dataset/
-│
-├── cardboard/
-├── glass/
-├── metal/
-├── paper/
-├── plastic/
-└── trash/
+```text
+Garbage_Classification_System/
+├── Garbage_Classifier.ipynb   # End-to-end PyTorch training & evaluation notebook
+├── GUI.py                     # EcoScan Tkinter desktop application for real-time inference
+├── garbage_model.pth          # Trained MobileNetV2 model weights
+├── requirements.txt           # Python dependencies
+└── README.md
 ```
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Installation & Usage
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/Abdelrahman-18/Garbage_Classification_System.git
+cd Garbage_Classification_System
 ```
 
-Install dependencies:
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## ▶️ Run the Project
-
-Run the notebook:
-
-```bash
-jupyter notebook Garbage_Classifier.ipynb
-```
-
-Run the GUI application:
+### 3. Launch the EcoScan Desktop GUI
 
 ```bash
 python GUI.py
 ```
 
+*(Or open `Garbage_Classifier.ipynb` in Jupyter Notebook to inspect and re-run the training pipeline.)*
+
 ---
 
-## 📈 Technologies Used
+## 🛠️ Technologies Used
 
-- Python
-- PyTorch
-- Torchvision
-- NumPy
-- Matplotlib
-- Seaborn
-- Tkinter
-
-
+- **Python 3**
+- **PyTorch & Torchvision** (MobileNetV2 Transfer Learning)
+- **Pillow (PIL)** (Image loading & transformations)
+- **NumPy, Matplotlib & Seaborn**
+- **Tkinter** (EcoScan Desktop GUI)
