@@ -8,7 +8,7 @@ from tkinter import filedialog, messagebox, ttk
 import numpy as np
 
 # ================= CONFIGURATION =================
-MODEL_PATH = r"C:\Users\lenovo\Desktop\garbageDS\garbage_model.pth"
+MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "garbage_model.pth")
 CLASS_NAMES = ['cardboard', 'glass', 'metal', 'paper', 'plastic', 'trash']
 IMG_SIZE = 224
 # =================================================
